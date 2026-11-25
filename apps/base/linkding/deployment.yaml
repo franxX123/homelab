@@ -12,10 +12,16 @@ spec:
     metadata:
       labels:
         app: linkding
-        namespace: linkding
     spec:
       containers:
         - name: linkding
           image: sissbruecker/linkding:1.31.0
           ports:
             - containerPort: 9090
+          volumeMounts:
+            - name: data
+              mountPath: /etc/linkding/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: linkding-data-pvc
