@@ -12,5 +12,4 @@ spec:
   accessModes:
     - ReadWriteOnce
   volumeName: linkding-pv
-  type: DirectoryOrCreate
   storageClassName: ""
