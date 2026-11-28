@@ -3,5 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - linkding-pv.yaml
+  - linkding-srv.yaml
   - linkding-pvc.yaml
   - deployment.yaml
