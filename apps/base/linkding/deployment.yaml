@@ -26,7 +26,13 @@ spec:
           volumeMounts:
           - name: linkding-data
             mountPath: /etc/linkding/data
+          envFrom:
+          - secretRef:
+              name: user-secret
       volumes:
       - name: linkding-data
         persistentVolumeClaim:
           claimName: linkding-data-pvc
+      - name: user-secret
+        secret:
+          secretName: user-secret
