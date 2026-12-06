@@ -3,5 +3,6 @@ kind: Kustomization
 resources:
   - ../../base/linkding
   - tunnel-credentials.yaml
+  - ingress.yaml
 #  - cloudflared.yaml
 #  - test-secret.yaml
