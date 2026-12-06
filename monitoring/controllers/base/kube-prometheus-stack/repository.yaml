@@ -31,3 +31,9 @@ spec:
   values:
     grafana:
       adminPassword: francis
+      ingress:
+        enabled: true
+        ingressClassName: traefik
+        hosts:
+          - grafana.francisgalicia.ca
+        path: /
