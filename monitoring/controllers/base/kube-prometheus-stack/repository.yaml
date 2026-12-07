@@ -37,3 +37,8 @@ spec:
         hosts:
           - grafana.francisgalicia.ca
         path: /
+
+        tls:
+          - secretName: grafana-tls-secret
+            hosts:
+              - grafana.francisgalicia.ca
