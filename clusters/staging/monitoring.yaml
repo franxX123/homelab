@@ -24,7 +24,7 @@ metadata:
 spec:
   interval: 1m0s
   timeout: 5m0s
-  path: ./monitoring/config/staging
+  path: ./monitoring/configs/staging
   prune: true
   sourceRef:
     kind: GitRepository
