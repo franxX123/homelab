@@ -1,8 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
   "kubernetes": {
-    "fileMatch": [
-      "\\.yaml$"
-    ]
+    "managerFilePatterns": ["/^(apps|infrastructure|monitoring)/.+\\.ya?ml$/"]
+  },
+  "flux": {
+    "managerFilePatterns": ["/^(apps|infrastructure|monitoring)/.+\\.ya?ml$/"]
   }
 }
