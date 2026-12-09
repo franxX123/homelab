@@ -14,7 +14,7 @@ spec:
             - name: renovate
               image: renovate/renovate:latest
               args:
-                - franxX123/homelab
+                - franxX123/pi_cluster
 
               envFrom:
                 - secretRef:
