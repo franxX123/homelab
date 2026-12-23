@@ -27,3 +27,33 @@ spec:
   accessModes:
     - ReadWriteOnce
   storageClassName: "local-path"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: audiobooks-data-pvc
+  labels:
+    sample: audiobook-pvc
+  namespace: audiobook
+spec:
+  resources:
+    requests:
+      storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: podcasts-data-pvc
+  labels:
+    sample: podcasts-pvc
+  namespace: audiobook
+spec:
+  resources:
+    requests:
+      storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path"

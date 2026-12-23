@@ -32,6 +32,11 @@ spec:
               mountPath: /config
             - name: metadata-pvc
               mountPath: /metadata
+            - name: audiobooks-pvc
+              mountPath: /audiobooks
+            - name: podcasts-pvc
+              mountPath: /podcasts
+      volumes:
       volumes:
         - name: config-pvc
           persistentVolumeClaim:
@@ -39,3 +44,9 @@ spec:
         - name: metadata-pvc
           persistentVolumeClaim:
             claimName: metadata-audiobook-data-pvc
+        - name: audiobooks-pvc
+          persistentVolumeClaim:
+            claimName: audiobooks-data-pvc
+        - name: podcasts-pvc
+          persistentVolumeClaim:
+            claimName: podcasts-data-pvc
