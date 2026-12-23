@@ -37,7 +37,6 @@ spec:
             - name: podcasts-pvc
               mountPath: /podcasts
       volumes:
-      volumes:
         - name: config-pvc
           persistentVolumeClaim:
             claimName: config-audiobook-data-pvc
