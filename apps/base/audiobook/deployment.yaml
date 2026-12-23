@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audiobook
+  namespace: audiobook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: audiobook
+  template:
+    metadata:
+      labels:
+        app: audiobook
+        namespace: audiobook
+    spec:
+      securityContext:
+        runAsUser: 33
+        runAsGroup: 33
+        runAsNonRoot: true
+      containers:
+        - name: audiobook
+          image: ghcr.io/advplyr/audiobookshelf:latest
+          ports:
+            - containerPort: 80
+      env:
+        - name: TZ
+          value: "America/Toronto"
