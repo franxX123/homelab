@@ -5,8 +5,8 @@ metadata:
   namespace: audiobook
 spec:
   ports:
-  - port: 80
-    targetPort: 3005
+  - port: 3005
+    targetPort: 80 
   selector:
     app: audiobook
   type: ClusterIP
