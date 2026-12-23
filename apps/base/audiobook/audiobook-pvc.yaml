@@ -11,5 +11,19 @@ spec:
       storage: 1Gi
   accessModes:
     - ReadWriteOnce
-  volumeName: audiobook-pv
+  storageClassName: "local-path"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: metadata-audiobook-data-pvc
+  labels:
+    sample: metadata-pvc
+  namespace: audiobook
+spec:
+  resources:
+    requests:
+      storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
   storageClassName: "local-path"

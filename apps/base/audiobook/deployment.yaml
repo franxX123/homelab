@@ -18,11 +18,24 @@ spec:
         runAsUser: 33
         runAsGroup: 33
         runAsNonRoot: true
+        fsGroup: 33
       containers:
         - name: audiobook
           image: ghcr.io/advplyr/audiobookshelf:latest
           ports:
             - containerPort: 80
-      env:
-        - name: TZ
-          value: "America/Toronto"
+          env:
+            - name: TZ
+              value: "America/Toronto"
+          volumeMounts:
+            - name: config-pvc
+              mountPath: /config
+            - name: metadata-pvc
+              mountPath: /metadata
+      volumes:
+        - name: config-pvc
+          persistentVolumeClaim:
+            claimName: config-audiobook-data-pvc
+        - name: metadata-pvc
+          persistentVolumeClaim:
+            claimName: metadata-audiobook-data-pvc
